@@ -10,7 +10,7 @@
  * for multi-step plans and it renders as the plan bar.
  */
 
-import { cn, haptic, host } from '@hermes/plugin-sdk'
+import { cn, haptic, host, PALETTE_AREA, ROUTES_AREA, SIDEBAR_NAV_AREA } from '@hermes/plugin-sdk'
 import { useEffect, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 
@@ -207,12 +207,7 @@ function Chip() {
         : 'No active progress',
       onClick: () => {
         haptic('tap')
-        host.notify({
-          kind: busy ? 'info' : 'success',
-          message: busy
-            ? active.map((t) => `${t.label}${t.percent != null ? ` ${Math.round(t.percent)}%` : ''}`).join(' · ')
-            : 'No active progress — run a download, install or plan.'
-        })
+        host.navigate('/progress')
       },
       children: [
         jsx('span', {
@@ -317,6 +312,27 @@ export default {
       area: 'statusBar.right',
       order: 125,
       render: () => jsx(Chip, {})
+    })
+    ctx.register({
+      id: 'page',
+      area: ROUTES_AREA,
+      data: { path: '/progress' },
+      render: () => jsx(Pane, {})
+    })
+    ctx.register({
+      id: 'nav',
+      area: SIDEBAR_NAV_AREA,
+      data: { path: '/progress', label: 'Progress', codicon: 'pulse' }
+    })
+    ctx.register({
+      id: 'palette',
+      area: PALETTE_AREA,
+      data: {
+        id: 'progress-bars.open',
+        label: 'Open progress panel',
+        keywords: ['progress', 'tasks', 'downloads', 'plan'],
+        run: () => host.navigate('/progress')
+      }
     })
   }
 }
