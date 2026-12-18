@@ -1,5 +1,5 @@
 name: progress-bars
-version: "1.0.0"
+version: 1.0.2
 description: "Live progress bars for Hermes Desktop: a status-bar chip plus a Progress pane fed by tool.started / tool.progress / tool.completed, todo.updated and background.complete events. Downloads, installs, builds and multi-step plans at a glance. Desktop-SDK only — no tools, hooks, middleware or env vars."
 author: JimmiFriborg
 license: MIT

@@ -101,7 +101,9 @@ let wired = false
 function wireEvents() {
   if (wired) return
   wired = true
-  host.onEvent('*', (ev) => {
+  if (typeof host.onEvent !== 'function') return
+  try {
+    host.onEvent('*', (ev) => {
     const { type, payload } = normalizeEvent(ev)
     const id = String(payload.tool_id || payload.tool_call_id || payload.id || type + ':' + Date.now())
     switch (type) {
@@ -146,6 +148,7 @@ function wireEvents() {
         break
     }
   })
+  } catch (e) { /* event wiring failure must not kill the UI */ }
 }
 
 // ---------------------------------------------------------------- ui bits
